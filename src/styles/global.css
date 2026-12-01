@@ -302,18 +302,21 @@ th[scope="row"] { white-space: nowrap; }
 .fig .wire.err { stroke: var(--err); stroke-dasharray: 3 4; }
 .fig .tip { fill: var(--line); }
 
-/* Motion: the resting state is the final frame. Where scroll timelines exist,
-   the lines draw on and the lit labels turn sage as the figure comes into view. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .fig { view-timeline-name: --fig; }
-    .fig .wire[pathLength] { stroke-dasharray: 1; animation: fig-draw linear both; animation-timeline: --fig; animation-range: entry 20% cover 45%; }
-    .fig .wire.d2 { animation-range: entry 40% cover 50%; }
-    .fig .wire.d3 { animation-range: cover 30% cover 55%; }
-    .fig .node.lit rect { animation: fig-light linear both; animation-timeline: --fig; animation-range: cover 40% cover 52%; }
-    .fig .node.lit text { animation: fig-light-text linear both; animation-timeline: --fig; animation-range: cover 40% cover 52%; }
-  }
-}
-@keyframes fig-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
-@keyframes fig-light { from { fill: var(--surface); stroke: var(--border); } }
-@keyframes fig-light-text { from { fill: var(--fg-strong); } }
+/* Motion (src/lib/figure-motion.ts). The script arms a figure only when it
+   runs and motion is allowed, so without it every figure rests on its final
+   frame. Armed: lines undrawn and the done label plain; in view (.play): lines
+   draw on in order, then the label turns sage; then a highlight (.on) walks it. */
+.fig.armed .wire[data-draw] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.fig.armed.play .wire[data-draw] { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s ease-out, stroke 0.3s, stroke-width 0.3s; }
+.fig.armed.play .wire.d2 { transition-delay: 0.45s, 0s, 0s; }
+.fig.armed.play .wire.d3 { transition-delay: 0.9s, 0s, 0s; }
+.fig.armed .node.lit rect { fill: var(--surface); stroke: var(--border); }
+.fig.armed .node.lit text { fill: var(--fg-strong); }
+.fig.armed .node.lit rect, .fig.armed .node.lit text { transition: fill 0.6s 1.5s, stroke 0.6s 1.5s; }
+.fig.armed.play .node.lit rect { fill: var(--accent-fill); stroke: var(--accent-fill); }
+.fig.armed.play .node.lit text { fill: var(--accent-ink); }
+.fig .node rect { transition: stroke 0.3s, stroke-width 0.3s; }
+.fig .node.on rect { stroke: var(--accent-soft); stroke-width: 3; }
+.fig .node.lit.on rect { stroke: var(--fg-strong); }
+.fig .wire.on { stroke: var(--accent-soft); stroke-width: 3; }
+.fig .wire.err.on { stroke: var(--err); stroke-width: 2.4; }

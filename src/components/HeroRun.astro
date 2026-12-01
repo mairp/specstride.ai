@@ -110,8 +110,8 @@ const notes = [
     replay.hidden = false;
     replay.addEventListener('click', walk);
     const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); window.setTimeout(walk, 900); }
-    }, { threshold: 0.6 });
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); window.setTimeout(walk, 600); }
+    }, { threshold: 0.25 });
     io.observe(root);
   }
 </script>

@@ -637,3 +637,16 @@ green for whatever is done or approved; a circular lens of graph paper in the op
 
 The brief, with the sampled values and the prototype's reasoning, is `prompts/redesign-paper.md`
 (not in git).
+
+### Figure motion from a script (2026-12-01, same day)
+
+The scroll-driven draw-on did not play: the minifier rewrote the keyframe to `1px`, the hero's lens
+was already past its range at load, and Safari and Firefox have no `animation-timeline`. The
+owner reported the loop had lost its animation. Now `src/lib/figure-motion.ts` (loaded on every
+page) arms each `svg.fig` when JavaScript runs and motion is allowed: in view, its lines draw on in
+order and the done label turns sage; then a sage highlight walks the figure's `data-seq`: the hero
+lens and the loop follow the recorded run (rejected, diagnosed, narrowed retry, approved), and the
+hosts fan lights each curve in turn. It repeats while in view and stops off screen. Without
+JavaScript or under `prefers-reduced-motion` nothing is armed and every figure rests on its final
+frame. The hero log's walk starts when a quarter of it is visible (was 60 %, which the taller hero
+no longer reached on load).

@@ -70,20 +70,20 @@ const narrow = annotate(NARROW);
 ---
 <figure class="diagram" aria-label="The loop: the implementer works through the phase's tasks; the engine runs the tests itself; the reviewer, a separate session with no tools, reads the actual change against the tasks. Approved: tasks ticked, one commit, a signed record, then the next phase. Rejected, up to 3 attempts: when the rejection names unmet tasks not diagnosed yet, the diagnostician writes a hint and the accelerator runs a narrowed retry; otherwise the phase goes back to the implementer with the reasons.">
   <div class="d-wide board" aria-hidden="true">
-    <svg class="fig" viewBox="0 0 980 340" focusable="false">
+    <svg class="fig" viewBox="0 0 980 340" focusable="false" data-seq="impl | w-change verif | w-test rev | w-rej diag | w-hint accel | w-narrow impl | w-change verif | w-test rev | w-approved appr | w-next appr">
       <defs>
         <filter id="hand-loop" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale="4" /></filter>
-        <marker id="tip-loop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0.8 L7 4 L0 7.2 Z" /></marker>
+        <marker id="tip-loop" viewBox="0 0 8 8" refX="7" refY="4" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path class="tip" d="M0 0.8 L7 4 L0 7.2 Z" /></marker>
       </defs>
       <g filter="url(#hand-loop)">
-        <path class="wire" pathLength="1" marker-end="url(#tip-loop)" d="M190 80 C 220 72, 240 90, 268 80" />
-        <path class="wire d2" pathLength="1" marker-end="url(#tip-loop)" d="M430 80 C 460 72, 480 90, 508 80" />
-        <path class="wire ok d3" pathLength="1" marker-end="url(#tip-loop)" d="M650 80 C 680 72, 700 88, 728 80" />
-        <path class="wire ok d3" pathLength="1" marker-end="url(#tip-loop)" d="M870 80 C 885 77, 895 83, 905 80" />
-        <path class="wire err" marker-end="url(#tip-loop)" d="M580 100 C 588 140, 572 180, 580 218" />
-        <path class="wire d2" pathLength="1" marker-end="url(#tip-loop)" d="M500 240 C 475 232, 458 248, 432 240" />
-        <path class="wire d3" pathLength="1" marker-end="url(#tip-loop)" d="M270 240 C 196 246, 128 206, 118 102" />
-        <path class="wire d3" pathLength="1" marker-end="url(#tip-loop)" d="M600 260 C 610 330, 90 336, 74 102" />
+        <path class="wire" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-change" d="M190 80 C 220 72, 240 90, 268 80" />
+        <path class="wire d2" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-test" d="M430 80 C 460 72, 480 90, 508 80" />
+        <path class="wire ok d3" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-approved" d="M650 80 C 680 72, 700 88, 728 80" />
+        <path class="wire ok d3" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-next" d="M870 80 C 885 77, 895 83, 905 80" />
+        <path class="wire err" marker-end="url(#tip-loop)" data-k="w-rej" d="M580 100 C 588 140, 572 180, 580 218" />
+        <path class="wire d2" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-hint" d="M500 240 C 475 232, 458 248, 432 240" />
+        <path class="wire d3" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-narrow" d="M270 240 C 196 246, 128 206, 118 102" />
+        <path class="wire d3" pathLength="1" data-draw marker-end="url(#tip-loop)" data-k="w-back" d="M600 260 C 610 330, 90 336, 74 102" />
       </g>
       <text class="lbl" x="229" y="62" text-anchor="middle">the change</text>
       <text class="lbl" x="469" y="62" text-anchor="middle">test output</text>
@@ -94,12 +94,12 @@ const narrow = annotate(NARROW);
       <text class="lbl" x="682" y="244">new unmet tasks</text>
       <text class="lbl" x="196" y="202">narrowed retry</text>
       <text class="lbl" x="340" y="322" text-anchor="middle">already diagnosed: back with the reasons</text>
-      <g class="node ink"><rect x="40" y="60" width="150" height="40" rx="6" /><text x="115" y="85" text-anchor="middle">implementer</text></g>
-      <g class="node"><rect x="270" y="60" width="160" height="40" rx="6" /><path class="shine" d="M276 61.5 H424" /><text x="350" y="85" text-anchor="middle">verification</text></g>
-      <g class="node"><rect x="510" y="60" width="140" height="40" rx="6" /><path class="shine" d="M516 61.5 H644" /><text x="580" y="85" text-anchor="middle">reviewer</text></g>
-      <g class="node lit"><rect x="730" y="60" width="140" height="40" rx="6" /><text x="800" y="85" text-anchor="middle">approval</text></g>
-      <g class="node"><rect x="500" y="220" width="170" height="40" rx="6" /><path class="shine" d="M506 221.5 H664" /><text x="585" y="245" text-anchor="middle">diagnostician</text></g>
-      <g class="node"><rect x="270" y="220" width="160" height="40" rx="6" /><path class="shine" d="M276 221.5 H424" /><text x="350" y="245" text-anchor="middle">accelerator</text></g>
+      <g class="node ink" data-k="impl"><rect x="40" y="60" width="150" height="40" rx="6" /><text x="115" y="85" text-anchor="middle">implementer</text></g>
+      <g class="node" data-k="verif"><rect x="270" y="60" width="160" height="40" rx="6" /><path class="shine" d="M276 61.5 H424" /><text x="350" y="85" text-anchor="middle">verification</text></g>
+      <g class="node" data-k="rev"><rect x="510" y="60" width="140" height="40" rx="6" /><path class="shine" d="M516 61.5 H644" /><text x="580" y="85" text-anchor="middle">reviewer</text></g>
+      <g class="node lit" data-k="appr"><rect x="730" y="60" width="140" height="40" rx="6" /><text x="800" y="85" text-anchor="middle">approval</text></g>
+      <g class="node" data-k="diag"><rect x="500" y="220" width="170" height="40" rx="6" /><path class="shine" d="M506 221.5 H664" /><text x="585" y="245" text-anchor="middle">diagnostician</text></g>
+      <g class="node" data-k="accel"><rect x="270" y="220" width="160" height="40" rx="6" /><path class="shine" d="M276 221.5 H424" /><text x="350" y="245" text-anchor="middle">accelerator</text></g>
     </svg>
   </div>
   <pre class="d-narrow" aria-hidden="true">{narrow.map((row) => (<>{row.map((r) => (r.n ? <span data-node={r.n}>{r.t}</span> : r.t))}{'\n'}</>))}</pre>
