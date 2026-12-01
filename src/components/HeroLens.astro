@@ -5,22 +5,22 @@
 // engine's own test run, the separate reviewer, then the signed commit.
 ---
 <figure class="lens">
-  <svg class="fig" viewBox="0 0 400 400" role="img" aria-label="One phase: the implementer makes the change, the engine runs the tests, a separate reviewer reads the change, and an approved phase is signed and committed. A rejection goes back to the implementer.">
+  <svg class="fig" viewBox="0 0 400 400" data-seq="impl | w1 tests | w2 rev | rej impl | w1 tests | w2 rev | w3 done" role="img" aria-label="One phase: the implementer makes the change, the engine runs the tests, a separate reviewer reads the change, and an approved phase is signed and committed. A rejection goes back to the implementer.">
     <defs><filter id="hand-lens" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale="4" /></filter></defs>
     <g filter="url(#hand-lens)">
-      <path class="wire" pathLength="1" d="M200 106 C 194 120, 206 134, 200 148" />
-      <path class="wire d2" pathLength="1" d="M200 184 C 206 198, 194 212, 200 226" />
-      <path class="wire ok d3" pathLength="1" d="M200 262 C 196 276, 204 290, 200 304" />
-      <path class="wire err" d="M132 244 C 82 236, 78 120, 130 90" />
+      <path class="wire" pathLength="1" data-draw data-k="w1" d="M200 106 C 194 120, 206 134, 200 148" />
+      <path class="wire d2" pathLength="1" data-draw data-k="w2" d="M200 184 C 206 198, 194 212, 200 226" />
+      <path class="wire ok d3" pathLength="1" data-draw data-k="w3" d="M200 262 C 196 276, 204 290, 200 304" />
+      <path class="wire err" data-k="rej" d="M132 244 C 82 236, 78 120, 130 90" />
     </g>
     <text class="lbl" x="212" y="132">the change</text>
     <text class="lbl" x="212" y="210">npm test → passed</text>
     <text class="lbl lbl-ok" x="212" y="288">approved</text>
     <text class="lbl lbl-err" x="78" y="166" text-anchor="middle" transform="rotate(-90 78 166)">rejected · retry</text>
-    <g class="node ink"><rect x="132" y="70" width="136" height="36" rx="6" /><text x="200" y="93" text-anchor="middle">Implementer</text></g>
-    <g class="node"><rect x="132" y="148" width="136" height="36" rx="6" /><path class="shine" d="M138 149.5 H262" /><text x="200" y="171" text-anchor="middle">Engine runs tests</text></g>
-    <g class="node"><rect x="132" y="226" width="136" height="36" rx="6" /><path class="shine" d="M138 227.5 H262" /><text x="200" y="249" text-anchor="middle">Reviewer</text></g>
-    <g class="node lit"><rect x="112" y="304" width="176" height="36" rx="6" /><text x="200" y="327" text-anchor="middle">Signed · committed</text></g>
+    <g class="node ink" data-k="impl"><rect x="132" y="70" width="136" height="36" rx="6" /><text x="200" y="93" text-anchor="middle">Implementer</text></g>
+    <g class="node" data-k="tests"><rect x="132" y="148" width="136" height="36" rx="6" /><path class="shine" d="M138 149.5 H262" /><text x="200" y="171" text-anchor="middle">Engine runs tests</text></g>
+    <g class="node" data-k="rev"><rect x="132" y="226" width="136" height="36" rx="6" /><path class="shine" d="M138 227.5 H262" /><text x="200" y="249" text-anchor="middle">Reviewer</text></g>
+    <g class="node lit" data-k="done"><rect x="112" y="304" width="176" height="36" rx="6" /><text x="200" y="327" text-anchor="middle">Signed · committed</text></g>
   </svg>
 </figure>
 
