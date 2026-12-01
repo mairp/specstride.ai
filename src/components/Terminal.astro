@@ -1,12 +1,11 @@
 ---
-// A terminal window frame. Put a <pre> (or anything) in the default slot; an
+// A terminal, printed on a paper slip: a ruled title strip, no window chrome. Put a <pre> (or anything) in the default slot; an
 // optional `actions` slot sits in the title bar (e.g. a CopyButton).
 interface Props { title?: string; label?: string; class?: string }
 const { title = 'sh', label, class: cls } = Astro.props;
 ---
 <div class:list={['term', cls]} role={label ? 'region' : undefined} aria-label={label}>
   <div class="bar">
-    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
     <span class="title mono">{title}</span>
     <span class="actions"><slot name="actions" /></span>
   </div>
@@ -15,11 +14,11 @@ const { title = 'sh', label, class: cls } = Astro.props;
 
 <style>
   .term {
-    background: var(--surface);
+    background: linear-gradient(var(--veil), var(--veil)), var(--grain), var(--surface);
     border: 1px solid var(--border);
-    border-radius: 10px;
+    border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 24px 60px -40px color-mix(in srgb, var(--accent) 60%, transparent);
+    box-shadow: inset 0 1px 0 var(--hi), var(--shadow);
     min-width: 0;
   }
   .bar {
@@ -27,12 +26,9 @@ const { title = 'sh', label, class: cls } = Astro.props;
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--border);
-    background: var(--surface-2);
+    border-bottom: 1px dashed var(--border);
     min-height: 40px;
   }
-  .dots { display: inline-flex; gap: 6px; }
-  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); display: block; }
   .title { font-size: 0.75rem; color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .actions { display: inline-flex; gap: var(--space-2); }
   .body { padding: var(--space-4); overflow-x: auto; }

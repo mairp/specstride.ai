@@ -87,9 +87,9 @@ const schema = d.repo ? [{
 <style>
   .page { padding-top: var(--space-7); max-width: 56rem; }
   .variants { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); font-size: var(--step--1); }
-  .variants a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--border); border-radius: 999px; color: var(--fg); text-decoration: none; background: var(--card); }
+  .variants a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--border); border-radius: var(--radius); color: var(--fg); text-decoration: none; background: var(--surface); box-shadow: inset 0 1px 0 var(--hi), var(--shadow-sm); }
   .variants a:hover { border-color: var(--accent); color: var(--fg-strong); }
-  .variants a[aria-current='page'] { border-color: var(--accent); color: var(--fg-strong); background: color-mix(in srgb, var(--accent) 12%, var(--card)); }
+  .variants a[aria-current='page'] { background: var(--accent-fill); color: var(--accent-ink); border-color: var(--accent-fill); }
   .variants .group { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-family: var(--font-sans); font-weight: 600; }
   .variants .group:not(:first-child) { margin-left: var(--space-3); }
   .crumb { font-size: var(--step--1); margin: 0 0 var(--space-3); }

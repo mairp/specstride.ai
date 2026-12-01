@@ -11,7 +11,7 @@ import Section from '../components/Section.astro';
 import HarnessGrid from '../components/HarnessGrid.astro';
 import Terminal from '../components/Terminal.astro';
 import FAQ from '../components/FAQ.astro';
-import Glow from '../components/Glow.astro';
+import HeroLens from '../components/HeroLens.astro';
 import LoopNest from '../components/LoopNest.astro';
 import Fold from '../components/Fold.astro';
 import LoopCompare from '../components/LoopCompare.astro';
@@ -125,8 +125,8 @@ const appSchema = {
 ---
 <Base schema={[appSchema, faqSchema]}>
   <section class="hero" aria-labelledby="hero-title">
-    <Glow orb={false} />
     <div class="wrap hero-grid">
+      <div class="hero-text">
       <div class="hero-head">
         <h1 id="hero-title"><span class="line">“Done” that</span> <span class="line">means done.</span></h1>
         <p class="category">{SITE.tagline}</p>
@@ -140,6 +140,8 @@ const appSchema = {
         </p>
         <p class="hero-facts">Open source under Apache-2.0. Runs on your machine. Your models, your keys. For Claude Code, dsh and Hermes, on Linux.</p>
       </div>
+      </div>
+      <div class="hero-lens"><HeroLens /></div>
       <div class="hero-run"><HeroRun /></div>
     </div>
   </section>
@@ -147,7 +149,7 @@ const appSchema = {
   <section class="section got" id="benefits" aria-labelledby="benefits-title">
     <div class="wrap">
       <header class="got-head">
-        <h2 id="benefits-title">What you get</h2>
+        <h2 id="benefits-title" class="inked">What you get</h2>
         <p class="lede">For people who leave agents running on real work and need to trust the result when they come back. Each benefit comes from a specific part of how the loop is built.</p>
       </header>
       <dl class="benefits">
@@ -257,15 +259,15 @@ const appSchema = {
         {limits.map((l) => <li><h3>{l.title}</h3><p set:html={inlineMd(l.body)} /></li>)}
       </ul>
       <div class="yours">
-        <div class="card card-top">
+        <div class="card">
           <h3>Open source, Apache-2.0</h3>
           <p>The whole product, free and open source under the Apache licence.</p>
         </div>
-        <div class="card card-top">
+        <div class="card">
           <h3>Runs on your machine</h3>
           <p>No service of its own: nothing is sent to Specstride's authors. Run records, approvals and logs stay in <code>~/.specstride/</code>, and telemetry export is off by default; when you turn it on, it goes only to endpoints you configure.</p>
         </div>
-        <div class="card card-top">
+        <div class="card">
           <h3>Your models, your keys</h3>
           <p>The implementer and the reviewer go through your Claude Code login by default, or through the provider you set with dsh. Each provider's own data policy applies.</p>
         </div>
@@ -284,7 +286,6 @@ const appSchema = {
   </Section>
 
   <section class="closing" aria-labelledby="closing-title">
-    <Glow low />
     <div class="wrap">
       <div class="closing-mark"><AsciiArt /></div>
       <h2 id="closing-title">{SITE.caption}</h2>
@@ -308,19 +309,22 @@ const appSchema = {
     padding: clamp(2rem, 6vh, 4rem) 0 var(--space-7);
   }
   .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  .hero-text { display: grid; gap: var(--space-5); min-width: 0; align-content: start; }
+  .hero-lens { min-width: 0; }
   h1 { margin: 0; font-size: clamp(2.6rem, 1.4rem + 4.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.035em; text-wrap: wrap; }
   h1 .line { display: block; }
-  .category { margin: var(--space-4) 0 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); line-height: 1.25; color: var(--muted); max-width: 18ch; text-wrap: balance; }
+  .category { margin: var(--space-4) 0 0; font-family: var(--font-display); font-weight: 500; font-size: var(--step-2); line-height: 1.25; color: var(--muted); max-width: 26ch; text-wrap: balance; }
   .hero-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; min-width: 0; }
   .hero-body .lede { font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); color: var(--fg); margin: 0; max-width: 38rem; }
   .hero-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin: 0; font-size: 0.9375rem; }
   .hero-links a { display: inline-flex; align-items: center; min-height: 44px; }
   .hero-facts { margin: 0; font-size: var(--step--1); color: var(--muted); max-width: 38rem; }
   .hero-run { min-width: 0; }
+  @media (max-width: 959px) { .hero-lens { max-width: 26rem; margin-inline: auto; width: 100%; } }
   @media (min-width: 960px) {
-    .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-6) var(--space-6); align-items: start; }
+    .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--space-6) var(--space-6); align-items: center; }
     h1 .line { white-space: nowrap; }
-    .hero-body { padding-top: 0.5rem; gap: var(--space-3); }
+    .hero-body { gap: var(--space-3); }
     .hero-run { grid-column: 1 / -1; }
   }
 
@@ -335,7 +339,7 @@ const appSchema = {
   .benefit dt a { color: var(--fg-strong); text-decoration: none; }
   .benefit dt a:hover { color: var(--accent); text-decoration: underline; }
   .benefit dd { margin: 0; font-size: 0.9375rem; color: var(--muted); }
-  .because { color: var(--accent); font-weight: 600; font-size: var(--step--1); }
+  .because { color: var(--accent); font-family: var(--font-mono); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.02em; }
   @media (min-width: 760px) {
     .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .got-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: end; }
@@ -404,7 +408,21 @@ const appSchema = {
 
   .afternote { font-size: 0.9375rem; max-width: 52rem; margin: var(--space-5) 0 0; }
 
-  .closing { position: relative; isolation: isolate; text-align: center; padding: var(--space-8) 0 12rem; }
+  .closing { position: relative; isolation: isolate; text-align: center; padding: var(--space-8) 0 var(--space-9); }
+  .closing::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: -1;
+    width: min(92vw, 46rem);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--surface) 45%, transparent);
+    mask-image: radial-gradient(circle, #000 55%, transparent 71%);
+    pointer-events: none;
+  }
   .closing-mark { display: grid; justify-content: center; margin-bottom: var(--space-6); --art-size: 6px; --art-phone-size: 15px; }
   .closing h2 { font-size: var(--step-5); letter-spacing: -0.03em; margin-inline: auto; }
   .closing .lede { margin: 0 auto var(--space-5); color: var(--muted); }
