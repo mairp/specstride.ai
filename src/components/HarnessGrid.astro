@@ -13,7 +13,7 @@ const harnesses = (await getCollection('harnesses')).filter(isAvailable).sort((a
 ---
 <ul class="hgrid" role="list">
   {harnesses.map((h) => (
-    <li class="tile card card-top">
+    <li class="tile card">
       <p class="hname">{h.data.url ? <a href={h.data.url}>{h.data.name}</a> : h.data.name}</p>
       <p class="roles mono">{h.data.roles.map((r) => ROLE[r]).join(' · ')}</p>
       {!compact && <p class="hnote" set:html={inlineMd(h.data.note)} />}

@@ -1,0 +1,45 @@
+---
+// The hero's figure: one phase of the gate, drawn on graph paper seen through
+// a circular lens, as in the opening of the reference video (paper & ink,
+// DECISIONS.md). The words are the README's: the implementer's change, the
+// engine's own test run, the separate reviewer, then the signed commit.
+---
+<figure class="lens">
+  <svg class="fig" viewBox="0 0 400 400" role="img" aria-label="One phase: the implementer makes the change, the engine runs the tests, a separate reviewer reads the change, and an approved phase is signed and committed. A rejection goes back to the implementer.">
+    <defs><filter id="hand-lens" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale="4" /></filter></defs>
+    <g filter="url(#hand-lens)">
+      <path class="wire" pathLength="1" d="M200 106 C 194 120, 206 134, 200 148" />
+      <path class="wire d2" pathLength="1" d="M200 184 C 206 198, 194 212, 200 226" />
+      <path class="wire ok d3" pathLength="1" d="M200 262 C 196 276, 204 290, 200 304" />
+      <path class="wire err" d="M132 244 C 82 236, 78 120, 130 90" />
+    </g>
+    <text class="lbl" x="212" y="132">the change</text>
+    <text class="lbl" x="212" y="210">npm test → passed</text>
+    <text class="lbl lbl-ok" x="212" y="288">approved</text>
+    <text class="lbl lbl-err" x="78" y="166" text-anchor="middle" transform="rotate(-90 78 166)">rejected · retry</text>
+    <g class="node ink"><rect x="132" y="70" width="136" height="36" rx="6" /><text x="200" y="93" text-anchor="middle">Implementer</text></g>
+    <g class="node"><rect x="132" y="148" width="136" height="36" rx="6" /><path class="shine" d="M138 149.5 H262" /><text x="200" y="171" text-anchor="middle">Engine runs tests</text></g>
+    <g class="node"><rect x="132" y="226" width="136" height="36" rx="6" /><path class="shine" d="M138 227.5 H262" /><text x="200" y="249" text-anchor="middle">Reviewer</text></g>
+    <g class="node lit"><rect x="112" y="304" width="176" height="36" rx="6" /><text x="200" y="327" text-anchor="middle">Signed · committed</text></g>
+  </svg>
+</figure>
+
+<style>
+  .lens { position: relative; margin: 0 auto; width: min(100%, 540px); max-width: 100%; aspect-ratio: 1; }
+  /* a lighter disc of paper, its own finer grid, fading at the rim */
+  .lens::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background-color: color-mix(in srgb, var(--surface) 45%, transparent);
+    background-image:
+      linear-gradient(var(--grid-major) 1px, transparent 1px), linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 20% 20%, 20% 20%, 4% 4%, 4% 4%;
+    background-position: center;
+    mask-image: radial-gradient(circle, #000 58%, transparent 71%);
+  }
+  .lens::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1px solid var(--grid-major); }
+  .lens svg { position: relative; display: block; width: 100%; height: 100%; }
+</style>

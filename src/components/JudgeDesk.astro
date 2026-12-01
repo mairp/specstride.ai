@@ -54,8 +54,9 @@ const withheld = [
   .desk { margin: 0; display: grid; gap: var(--space-3); align-items: stretch; }
   .col {
     border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--card);
+    border-radius: var(--radius);
+    background: linear-gradient(var(--veil), var(--veil)), var(--grain), var(--surface);
+    box-shadow: inset 0 1px 0 var(--hi), var(--shadow-sm);
     padding: var(--space-5);
     min-width: 0;
   }
@@ -70,9 +71,8 @@ const withheld = [
   .no b { color: var(--fg); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 70%, transparent); }
 
   .judge {
-    border-color: color-mix(in srgb, var(--accent) 70%, var(--border));
-    background: color-mix(in srgb, var(--accent) 7%, var(--card));
-    box-shadow: 0 0 60px -22px color-mix(in srgb, var(--accent) 70%, transparent);
+    border: 1.5px solid var(--accent-soft);
+    box-shadow: inset 0 1px 0 var(--hi), var(--shadow);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -90,7 +90,7 @@ const withheld = [
   .v { margin: 0 0 var(--space-1); color: var(--tone); font-weight: 700; font-size: var(--step--1); letter-spacing: 0.06em; }
   .then { margin: 0; font-size: 0.875rem; color: var(--muted); }
 
-  .flow { display: grid; place-items: center; color: var(--accent); font-size: var(--step--1); line-height: 1; }
+  .flow { display: grid; place-items: center; color: var(--line); font-size: var(--step--1); line-height: 1; }
   .flow-h { display: none; }
 
   @media (min-width: 960px) {

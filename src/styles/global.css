@@ -1,12 +1,5 @@
 @import './tokens.css';
 
-/* The lit share of a card's border: registered so it can be transitioned. */
-@property --edge {
-  syntax: '<percentage>';
-  inherits: false;
-  initial-value: 45%;
-}
-
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -14,15 +7,35 @@
 html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
+/* The stock: a vignette over graph paper, fixed, so the page slides over one
+   sheet; grain and fibres sit above the stock and under the content. */
 body {
   margin: 0;
-  background: var(--bg);
+  isolation: isolate;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(140% 110% at 50% 20%, transparent 45%, var(--vignette)),
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 100% 100%, calc(var(--cell) * 5) calc(var(--cell) * 5), calc(var(--cell) * 5) calc(var(--cell) * 5), var(--cell) var(--cell), var(--cell) var(--cell);
+  background-attachment: fixed;
   color: var(--fg);
   font-family: var(--font-sans);
   font-size: var(--step-0);
   line-height: var(--leading);
   text-rendering: optimizeLegibility;
   overflow-wrap: break-word;
+}
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--grain), var(--fibre);
+  opacity: var(--grain-op);
 }
 
 h1, h2, h3, h4 {
@@ -84,8 +97,29 @@ pre { margin: 0; }
 .lede { font-size: var(--step-1); color: var(--fg); max-width: 46rem; }
 .prompt::before { content: '$ '; color: var(--muted); user-select: none; }
 
-/* Secondary by default: dark, with an accent hairline that fades downwards.
-   Primary is the light one. Both turn accent on hover. */
+/* Cut paper: the one surface treatment, for labels, slips, cards and buttons.
+   The paper carries its own grain under a veil, a top highlight and a shadow. */
+.paper {
+  background: linear-gradient(var(--veil), var(--veil)), var(--grain), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 var(--hi), var(--shadow);
+}
+
+/* A hand-drawn ink stroke under a title. */
+.inked::after {
+  content: '';
+  display: block;
+  width: min(9em, 100%);
+  height: 14px;
+  margin-top: 0.3em;
+  background: var(--line);
+  -webkit-mask: var(--squiggle) no-repeat left / 100% 100%;
+  mask: var(--squiggle) no-repeat left / 100% 100%;
+}
+
+/* Buttons are paper labels; primary is the ink one. They lift on hover and
+   press on click. */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -94,57 +128,59 @@ pre { margin: 0; }
   font-size: 0.9375rem;
   font-weight: 500;
   padding: 0.55rem 1rem;
-  border-radius: 6px;
-  border: 1px solid transparent;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
   color: var(--fg-strong);
-  background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    linear-gradient(to bottom, var(--accent), color-mix(in srgb, var(--border) 70%, transparent)) border-box;
+  background: linear-gradient(var(--veil), var(--veil)), var(--grain), var(--surface);
+  box-shadow: inset 0 1px 0 var(--hi), var(--shadow-sm);
   text-decoration: none;
   min-height: 44px;
-  transition: background-color 0.3s, color 0.3s;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
-.btn:hover { background: var(--accent); color: var(--accent-ink); text-decoration: none; }
-.btn:hover .muted { color: inherit; }
-.btn-primary { background: var(--fg-strong); color: var(--bg); }
+.btn:hover { transform: translateY(-1px); box-shadow: inset 0 1px 0 var(--hi), var(--shadow); text-decoration: none; }
+.btn:active { transform: translateY(1px); box-shadow: inset 0 1px 0 var(--hi); }
+.btn-primary { background: var(--ink); color: var(--ink-text); border-color: var(--ink); }
 .btn .arrow { display: inline-block; rotate: -45deg; transition: rotate 0.2s; }
 .btn:hover .arrow { rotate: 0deg; }
 
-/* The dot grid, as a background layer. */
-.dots { background-image: radial-gradient(circle, var(--dot) 1px, transparent 1.5px); background-size: 12px 12px; }
+/* Graph paper, as a background layer (the stock already has it; this is for
+   boards and lenses that sit on paper). */
+.graph {
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: calc(var(--cell) * 5) calc(var(--cell) * 5), calc(var(--cell) * 5) calc(var(--cell) * 5), var(--cell) var(--cell), var(--cell) var(--cell);
+  background-position: -1px -1px;
+}
 
 .grid { display: grid; gap: var(--space-4); }
 @media (min-width: 640px) { .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Glow card: the border is a gradient that starts in the accent and fades out,
-   with a halo on the lit edge. Text rests at --muted (AA in both themes) and
-   comes up on hover or focus. --edge-dir and --halo turn it for top-lit cards. */
+/* Card: a cut-paper label. Text rests at --fg; the label lifts on hover. */
 .card {
-  --card-bg: var(--card);
-  background:
-    linear-gradient(var(--card-bg), var(--card-bg)) padding-box,
-    linear-gradient(var(--edge-dir, to right), color-mix(in srgb, var(--accent) var(--edge), transparent), color-mix(in srgb, var(--border) 55%, transparent) 72%) border-box;
-  border: 1px solid transparent;
+  background: linear-gradient(var(--veil), var(--veil)), var(--grain), var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--halo, -12px 0) 28px -16px color-mix(in srgb, var(--accent) var(--edge), transparent);
+  box-shadow: inset 0 1px 0 var(--hi), var(--shadow-sm);
   padding: var(--space-5);
   min-width: 0;
-  color: var(--muted);
-  transition: --edge 0.6s, color 0.6s;
+  color: var(--fg);
+  transition: transform 0.2s, box-shadow 0.2s;
 }
-.card:hover, .card:focus-within { --edge: 100%; color: var(--fg); }
+.card:hover, .card:focus-within { transform: translateY(-2px); box-shadow: inset 0 1px 0 var(--hi), var(--shadow); }
 .card h3, .card h4 { margin-bottom: var(--space-2); }
-.card-top { --edge-dir: to bottom; --halo: 0 -12px; }
 
-/* A group of cards hanging from a line that ends in a glowing node. */
+/* A group of cards hanging from an ink line that ends in a small sage node. */
 .bracket { position: relative; padding-left: var(--space-4); margin-top: var(--space-7); }
 .bracket::before {
   content: '';
   position: absolute;
   left: 0; top: 0.8rem; bottom: 0;
   width: var(--bracket, min(28%, 14rem));
-  border: solid var(--border);
+  border: solid var(--line);
   border-width: 1px 0 0 1px;
   border-radius: 10px 0 0;
   mask-image: linear-gradient(to bottom, #000 40%, transparent);
@@ -164,15 +200,15 @@ pre { margin: 0; }
   left: -3px; top: calc(0.8rem - 3px);
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 14px 2px var(--accent);
+  border-radius: 2px;
+  background: var(--accent-fill);
 }
 @media (min-width: 768px) { .bracket { padding-left: var(--space-6); } .bracket-title { margin-left: calc(var(--bracket, min(28%, 14rem)) - var(--space-6)); } }
 
-.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); }
 table { border-collapse: collapse; width: 100%; font-size: var(--step--1); }
 th, td { text-align: left; padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--border); vertical-align: top; }
-th { font-family: var(--font-mono); color: var(--fg-strong); background: var(--surface); font-weight: 700; }
+th { font-family: var(--font-mono); color: var(--fg-strong); background: var(--surface-2); font-weight: 700; }
 tr:last-child td { border-bottom: 0; }
 
 /* Fonts, all self-hosted. font-display is `optional`, never `swap`: a swap
@@ -220,7 +256,7 @@ tr:last-child td { border-bottom: 0; }
 }
 .page { padding-bottom: var(--space-8); }
 
-/* Sub-pages: a quiet patch of the dot grid and the glow behind the page head. */
+/* Sub-pages: a lighter sheet of paper behind the page head. */
 main { position: relative; isolation: isolate; }
 main:has(> .page)::before {
   content: '';
@@ -230,8 +266,7 @@ main:has(> .page)::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60rem 16rem at 20% 0, color-mix(in srgb, var(--orb-edge) 16%, transparent), transparent 70%),
-    radial-gradient(circle, var(--dot) 1px, transparent 1.5px) 0 0 / 12px 12px;
+    radial-gradient(60rem 18rem at 20% 0, color-mix(in srgb, var(--surface) 70%, transparent), transparent 70%);
   mask-image: linear-gradient(to bottom, #000, transparent);
 }
 
@@ -244,5 +279,41 @@ main:has(> .page)::before {
 @keyframes reveal { from { opacity: 0; translate: 0 2rem; } }
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn .arrow, .card { transition: none; }
+  .btn:hover, .btn:active, .card:hover, .card:focus-within { transform: none; }
 }
 th[scope="row"] { white-space: nowrap; }
+
+/* Drawn figures (inline SVG): paper labels joined by ink curves, the way the
+   reference video draws them. `.node` is a label, `.ink` the principal one,
+   `.lit` one that is done (sage). `.wire` is an ink line, `.ok` a sage one,
+   `.err` a dashed red one. Each SVG defines its own `hand` filter for the wobble. */
+.fig text { font-family: var(--font-sans); font-size: 13px; fill: var(--fg-strong); }
+.fig .lbl { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+.fig .lbl-ok { fill: var(--accent); }
+.fig .lbl-err { fill: var(--err); }
+.fig .node rect { fill: var(--surface); stroke: var(--border); stroke-width: 1; filter: drop-shadow(0 1px 1px rgb(40 34 24 / 0.14)) drop-shadow(0 4px 5px rgb(40 34 24 / 0.16)); }
+.fig .node .shine { fill: none; stroke: var(--hi); stroke-width: 1; }
+.fig .node.ink rect { fill: var(--ink); stroke: var(--ink); }
+.fig .node.ink text { fill: var(--ink-text); }
+.fig .node.lit rect { fill: var(--accent-fill); stroke: var(--accent-fill); }
+.fig .node.lit text { fill: var(--accent-ink); }
+.fig .wire { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-linecap: round; }
+.fig .wire.ok { stroke: var(--accent-soft); stroke-width: 2.2; }
+.fig .wire.err { stroke: var(--err); stroke-dasharray: 3 4; }
+.fig .tip { fill: var(--line); }
+
+/* Motion: the resting state is the final frame. Where scroll timelines exist,
+   the lines draw on and the lit labels turn sage as the figure comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .fig { view-timeline-name: --fig; }
+    .fig .wire[pathLength] { stroke-dasharray: 1; animation: fig-draw linear both; animation-timeline: --fig; animation-range: entry 20% cover 45%; }
+    .fig .wire.d2 { animation-range: entry 40% cover 50%; }
+    .fig .wire.d3 { animation-range: cover 30% cover 55%; }
+    .fig .node.lit rect { animation: fig-light linear both; animation-timeline: --fig; animation-range: cover 40% cover 52%; }
+    .fig .node.lit text { animation: fig-light-text linear both; animation-timeline: --fig; animation-range: cover 40% cover 52%; }
+  }
+}
+@keyframes fig-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes fig-light { from { fill: var(--surface); stroke: var(--border); } }
+@keyframes fig-light-text { from { fill: var(--fg-strong); } }

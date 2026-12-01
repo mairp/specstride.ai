@@ -1,18 +1,8 @@
 ---
-// The loop of the product README as an ASCII diagram. The stored log of a real
-// run that used to replay beside it is the hero's figure now (HeroRun.astro).
-// Boxes are found by their corners; the word inside names the node. Edge labels
-// are matched by word. Both become spans the script can light up.
-const WIDE = [
-  '┌─────────────┐ the change ┌──────────────┐ test output ┌──────────┐ approved ┌──────────┐',
-  '│ implementer │ ─────────▶ │ verification │ ──────────▶ │ reviewer │ ───────▶ │ approval │ ─▶ next phase',
-  '└───▲─────▲───┘            └──────────────┘             └────┬─────┘          └──────────┘',
-  '    │     │                                                  │ rejected · up to 3 attempts',
-  '    │     │ narrowed retry    ┌─────────────┐  hint  ┌───────▼───────┐',
-  '    │     └───────────────────│ accelerator │ ◀───── │ diagnostician │  new unmet tasks',
-  '    │                         └─────────────┘        └───────┬───────┘',
-  '    └────────────────────────────────────────────────────────┘ already diagnosed: back with the reasons',
-];
+// The loop of the product README. Wide screens get it drawn: paper labels
+// joined by ink curves (paper & ink, DECISIONS.md). Phones keep the ASCII
+// version, whose boxes are found by their corners; the word inside names the
+// node and edge labels are matched by word, so each part can take its colour.
 const NARROW = [
   '┌─────────────┐',
   '│ implementer │ ◀────────────┐',
@@ -76,11 +66,42 @@ function annotate(lines: string[]): Run[][] {
     return runs;
   });
 }
-const wide = annotate(WIDE);
 const narrow = annotate(NARROW);
 ---
 <figure class="diagram" aria-label="The loop: the implementer works through the phase's tasks; the engine runs the tests itself; the reviewer, a separate session with no tools, reads the actual change against the tasks. Approved: tasks ticked, one commit, a signed record, then the next phase. Rejected, up to 3 attempts: when the rejection names unmet tasks not diagnosed yet, the diagnostician writes a hint and the accelerator runs a narrowed retry; otherwise the phase goes back to the implementer with the reasons.">
-  <pre class="d-wide" aria-hidden="true">{wide.map((row) => (<>{row.map((r) => (r.n ? <span data-node={r.n}>{r.t}</span> : r.t))}{'\n'}</>))}</pre>
+  <div class="d-wide board" aria-hidden="true">
+    <svg class="fig" viewBox="0 0 980 340" focusable="false">
+      <defs>
+        <filter id="hand-loop" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="4" result="t" /><feDisplacementMap in="SourceGraphic" in2="t" scale="4" /></filter>
+        <marker id="tip-loop" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="tip" d="M0 0.8 L7 4 L0 7.2 Z" /></marker>
+      </defs>
+      <g filter="url(#hand-loop)">
+        <path class="wire" pathLength="1" marker-end="url(#tip-loop)" d="M190 80 C 220 72, 240 90, 268 80" />
+        <path class="wire d2" pathLength="1" marker-end="url(#tip-loop)" d="M430 80 C 460 72, 480 90, 508 80" />
+        <path class="wire ok d3" pathLength="1" marker-end="url(#tip-loop)" d="M650 80 C 680 72, 700 88, 728 80" />
+        <path class="wire ok d3" pathLength="1" marker-end="url(#tip-loop)" d="M870 80 C 885 77, 895 83, 905 80" />
+        <path class="wire err" marker-end="url(#tip-loop)" d="M580 100 C 588 140, 572 180, 580 218" />
+        <path class="wire d2" pathLength="1" marker-end="url(#tip-loop)" d="M500 240 C 475 232, 458 248, 432 240" />
+        <path class="wire d3" pathLength="1" marker-end="url(#tip-loop)" d="M270 240 C 196 246, 128 206, 118 102" />
+        <path class="wire d3" pathLength="1" marker-end="url(#tip-loop)" d="M600 260 C 610 330, 90 336, 74 102" />
+      </g>
+      <text class="lbl" x="229" y="62" text-anchor="middle">the change</text>
+      <text class="lbl" x="469" y="62" text-anchor="middle">test output</text>
+      <text class="lbl lbl-ok" x="689" y="62" text-anchor="middle">approved</text>
+      <text class="lbl" x="912" y="84">next phase</text>
+      <text class="lbl lbl-err" x="596" y="152">rejected · up to 3 attempts</text>
+      <text class="lbl" x="466" y="226" text-anchor="middle">hint</text>
+      <text class="lbl" x="682" y="244">new unmet tasks</text>
+      <text class="lbl" x="196" y="202">narrowed retry</text>
+      <text class="lbl" x="340" y="322" text-anchor="middle">already diagnosed: back with the reasons</text>
+      <g class="node ink"><rect x="40" y="60" width="150" height="40" rx="6" /><text x="115" y="85" text-anchor="middle">implementer</text></g>
+      <g class="node"><rect x="270" y="60" width="160" height="40" rx="6" /><path class="shine" d="M276 61.5 H424" /><text x="350" y="85" text-anchor="middle">verification</text></g>
+      <g class="node"><rect x="510" y="60" width="140" height="40" rx="6" /><path class="shine" d="M516 61.5 H644" /><text x="580" y="85" text-anchor="middle">reviewer</text></g>
+      <g class="node lit"><rect x="730" y="60" width="140" height="40" rx="6" /><text x="800" y="85" text-anchor="middle">approval</text></g>
+      <g class="node"><rect x="500" y="220" width="170" height="40" rx="6" /><path class="shine" d="M506 221.5 H664" /><text x="585" y="245" text-anchor="middle">diagnostician</text></g>
+      <g class="node"><rect x="270" y="220" width="160" height="40" rx="6" /><path class="shine" d="M276 221.5 H424" /><text x="350" y="245" text-anchor="middle">accelerator</text></g>
+    </svg>
+  </div>
   <pre class="d-narrow" aria-hidden="true">{narrow.map((row) => (<>{row.map((r) => (r.n ? <span data-node={r.n}>{r.t}</span> : r.t))}{'\n'}</>))}</pre>
 </figure>
 
@@ -88,7 +109,15 @@ const narrow = annotate(NARROW);
 <style>
   .diagram { margin: 0; min-width: 0; overflow-x: auto; }
   .diagram pre { font-family: var(--font-mono); color: var(--muted); line-height: 1.3; margin: 0; font-variant-ligatures: none; }
-  .d-wide { display: none; font-size: clamp(9px, 1.35vw, 15px); }
+  .d-wide { display: none; }
+  .board {
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: linear-gradient(var(--veil), var(--veil)), var(--grain), var(--surface);
+    box-shadow: inset 0 1px 0 var(--hi), var(--shadow);
+  }
+  .board svg { display: block; width: 100%; height: auto; }
   .d-narrow { font-size: clamp(11px, 3.6vw, 15px); }
   @media (min-width: 760px) { .d-wide { display: block; } .d-narrow { display: none; } }
   .diagram [data-node] { color: var(--fg); }

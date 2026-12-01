@@ -597,3 +597,43 @@ carries every glyph the transcript uses (`●`, `└`, `…`, `—`).
 Evidence: prompts/evidence-2026-11-16-plugin-0.1.2/ (three acceptance sessions, the recorded demo
 session, ACCEPTANCE.md, the marketplace install log), prompts/pending-plugin-fix-and-claude-demo.md
 (the task).
+
+## Paper & ink (2026-12-01)
+
+The owner asked for the look of the explainer video in Anthropic's "Previewing the Model Hardware
+Standard" post (August 2026), reviewed a prototype, asked for "more paper, stronger", and approved it
+for production. The co3 restyle of 2026-10-03 is replaced. Only the video's atmosphere was taken:
+no frames, footage, names or text from it.
+
+What was taken, with colours sampled from the video's frames (ffmpeg, then pixel averages, not
+eyeballed): warm grey-ivory paper with grain and a vignette; a graph-paper grid (24 px minor, 120 px
+major) on the whole page; labels of brighter, raised paper with a top highlight and a soft shadow;
+thin, hand-drawn ink curves between them; near-black for the principal label and one muted sage
+green for whatever is done or approved; a circular lens of graph paper in the opening.
+
+- **Two themes, both paper.** Paper is the light theme; "night paper" (warm charcoal, the same grain
+  and grid) is the dark one. Both follow `prefers-color-scheme` and the toggle, as before. Every text
+  colour is WCAG AA on the stock, the raised paper and `--surface-2` in its theme.
+- **One accent.** The pink, the orb, the ring, the halos and the gradient-border cards are gone. Sage
+  is the accent (links, "because", step numbers, approved states); red stays only for rejections.
+  The log's warn and info tones are muted ochre and slate.
+- **Texture without files.** Grain and fibres are SVG `feTurbulence` noise as `data:` URIs (the CSP
+  already allows `img-src data:`). The grid is CSS gradients, fixed, so the page slides over one sheet.
+  The fibre layer stays above `.018` base frequency: lower, it reads as cardboard streaks.
+- **Drawn figures.** The loop (wide screens), the hosts fan and the hero lens are inline SVG: paper
+  labels, ink curves with a small displacement wobble, sage for the approved path. Phones keep the
+  ASCII loop. The words in every figure are the README's. Shared styles live in `global.css` (`.fig`).
+- **Motion.** Lines draw on and the done label turns sage as a figure scrolls into view, through
+  `animation-timeline: view()` behind `@supports`. The resting state is the final frame, and nothing
+  moves under `prefers-reduced-motion`.
+- **Terminals are printed slips**: paper, a dashed title strip, no window dots.
+- **Section titles** carry a hand-drawn ink underline (an SVG stroke used as a CSS mask, coloured by
+  `--line`).
+- **Kept**: Poppins for display (a geometric face, close to the video's), Inter, JetBrains Mono, the
+  copy and its order, the ASCII mark, the information architecture.
+- **Social card and icons** are regenerated on paper with the grid; `theme-color` follows the stock.
+- Checked: `astro check` clean, axe clean in both themes on every page, no overflow or console errors
+  at 390/768/1440 in both themes, Lighthouse 98–99 performance and 100 for the rest.
+
+The brief, with the sampled values and the prototype's reasoning, is `prompts/redesign-paper.md`
+(not in git).

@@ -1,7 +1,9 @@
-/* Design tokens: the only place colours, type and spacing are
-   defined. Dark first; light follows prefers-color-scheme, and the toggle
-   (data-theme on <html>) overrides both ways. The palette is the terminal theme
-   of the product's own recordings (docs/media/specstride.tape). */
+/* Design tokens: the only place colours, type and spacing are defined.
+   "Paper & ink" (2026-12-01, DECISIONS.md): warm paper stock with a graph-paper
+   grid, cut-paper labels, ink lines and one sage accent that marks what is done.
+   Paper (light) on bare :root; night paper (dark) follows prefers-color-scheme,
+   and the toggle (data-theme on <html>) overrides both ways. Colours were
+   sampled from frames of the reference video and checked for WCAG AA. */
 
 :root {
   /* type */
@@ -29,82 +31,115 @@
   --space-9: 6.5rem;
   --gutter: 16px;
   --max: 72rem;
-  --radius: 8px;
+  --radius: 6px;
+  --cell: 24px;
 
-  /* colour: dark */
-  --bg: #141414;
-  --surface: #1c1c1c;
-  --surface-2: #242424;
-  --border: #333333;
-  --fg: #d4d4d4;
-  --fg-strong: #ffffff;
-  --muted: #9aa2b2;
-  --accent: #f07cc0;
-  --accent-ink: #141414;
-  --ok: #4ade80;
-  --warn: #f5b342;
-  --err: #ff6b6b;
-  --info: #8b9cff;
-  --cyan: #5ee0c8;
-  --focus: #5ee0c8;
+  /* colour: paper */
+  --bg: #E7E3D9;            /* the stock */
+  --surface: #F2EFE8;       /* raised paper */
+  --surface-2: #DDD8CC;
+  --border: #C9C3B5;
+  --fg: #26251F;
+  --fg-strong: #141413;     /* ink */
+  --muted: #5E5D59;
+  --line: #626059;          /* ink lines */
+  --accent: #36604E;        /* sage, as text (5.6:1) */
+  --accent-soft: #5A8A75;   /* sage, as a line (sampled) */
+  --accent-fill: #3F6B58;   /* sage, as a lit label */
+  --accent-ink: #F2EFE8;
+  --ink: #191815;           /* the principal node */
+  --ink-text: #F2EFE8;
+  --ok: #36604E;
+  --warn: #7A5512;
+  --err: #A33A2C;
+  --info: #3E5672;
+  --cyan: #36604E;
+  --focus: #36604E;
+  --card: #F2EFE8;
 
-  /* canvas: card fill, the dot grid, and the accent used as light */
-  --card: #161616;
-  --dot: rgb(255 255 255 / 0.1);
-  --orb-core: #ffffff;
-  --orb-edge: #f056b0;
-  --ring: rgb(216 223 230 / 0.3);
+  /* the stock's texture */
+  --grid: rgb(20 20 19 / 0.075);
+  --grid-major: rgb(20 20 19 / 0.13);
+  --hi: rgb(255 255 255 / 0.75);
+  --veil: color-mix(in srgb, var(--surface) 78%, transparent);
+  --vignette: rgb(74 58 34 / 0.2);
+  --shadow: 0 1px 1px rgb(40 34 24 / 0.14), 0 3px 4px -1px rgb(40 34 24 / 0.12), 0 12px 22px -10px rgb(40 34 24 / 0.38);
+  --shadow-sm: 0 1px 1px rgb(40 34 24 / 0.12), 0 4px 6px -2px rgb(40 34 24 / 0.16);
+  --grain-op: 1;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .08 0 0 0 0 .07 0 0 0 0 .05 .7 0 0 0 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .045' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .24 0 0 0 0 .15 .38 0 0 0 -.16'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  /* a hand-drawn ink stroke, used as a mask and coloured by --line */
+  --squiggle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14'%3E%3Cpath d='M2 9 C 40 4, 70 12, 110 7 S 190 3, 230 8 S 280 10, 298 5' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M18 11 C 70 8, 120 12, 170 9 S 250 8, 286 10' fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E");
 
-
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme='dark']) {
-    --bg: #fafaf7;
-    --surface: #ffffff;
-    --surface-2: #f0efea;
-    --border: #d9d8d2;
-    --fg: #26272b;
-    --fg-strong: #000000;
-    --muted: #575c66;
-    --accent: #b0136e;
-    --accent-ink: #ffffff;
-    --ok: #0e6a2f;
-    --warn: #774700;
-    --err: #c42b2b;
-    --info: #3043c2;
-    --cyan: #0b7a6a;
-    --focus: #3b4fd6;
-    --card: #ffffff;
-    --dot: rgb(0 0 0 / 0.14);
-    --orb-core: #ffe3f3;
-    --orb-edge: #e04aa2;
-    --ring: rgb(176 19 110 / 0.3);
-    color-scheme: light;
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #1A1916;
+    --surface: #25231F;
+    --surface-2: #2E2B26;
+    --border: #3A3732;
+    --fg: #DAD6CC;
+    --fg-strong: #EFEBE2;
+    --muted: #A6A298;
+    --line: #8E8A80;
+    --accent: #86B8A1;
+    --accent-soft: #6E9F89;
+    --accent-fill: #86B8A1;
+    --accent-ink: #141413;
+    --ink: #E7E3D9;
+    --ink-text: #141413;
+    --ok: #86B8A1;
+    --warn: #D4B26A;
+    --err: #E08A7C;
+    --info: #A3B8CE;
+    --cyan: #86B8A1;
+    --focus: #86B8A1;
+    --card: #25231F;
+    --grid: rgb(231 227 217 / 0.055);
+    --grid-major: rgb(231 227 217 / 0.095);
+    --hi: rgb(255 255 255 / 0.06);
+    --vignette: rgb(0 0 0 / 0.45);
+    --shadow: 0 1px 1px rgb(0 0 0 / 0.4), 0 3px 4px -1px rgb(0 0 0 / 0.3), 0 12px 22px -10px rgb(0 0 0 / 0.75);
+    --shadow-sm: 0 1px 1px rgb(0 0 0 / 0.4), 0 4px 6px -2px rgb(0 0 0 / 0.4);
+    --grain-op: 0.8;
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .88 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .045' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .86 0 0 0 0 .78 .22 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+    color-scheme: dark;
   }
 }
 
-:root[data-theme='light'] {
-  --bg: #fafaf7;
-  --surface: #ffffff;
-  --surface-2: #f0efea;
-  --border: #d9d8d2;
-  --fg: #26272b;
-  --fg-strong: #000000;
-  --muted: #575c66;
-  --accent: #b0136e;
-  --accent-ink: #ffffff;
-  --ok: #0e6a2f;
-  --warn: #774700;
-  --err: #c42b2b;
-  --info: #3043c2;
-  --cyan: #0b7a6a;
-  --focus: #3b4fd6;
-  --card: #ffffff;
-  --dot: rgb(0 0 0 / 0.14);
-  --orb-core: #ffe3f3;
-  --orb-edge: #e04aa2;
-  --ring: rgb(176 19 110 / 0.3);
-  color-scheme: light;
+:root[data-theme='dark'] {
+  --bg: #1A1916;
+  --surface: #25231F;
+  --surface-2: #2E2B26;
+  --border: #3A3732;
+  --fg: #DAD6CC;
+  --fg-strong: #EFEBE2;
+  --muted: #A6A298;
+  --line: #8E8A80;
+  --accent: #86B8A1;
+  --accent-soft: #6E9F89;
+  --accent-fill: #86B8A1;
+  --accent-ink: #141413;
+  --ink: #E7E3D9;
+  --ink-text: #141413;
+  --ok: #86B8A1;
+  --warn: #D4B26A;
+  --err: #E08A7C;
+  --info: #A3B8CE;
+  --cyan: #86B8A1;
+  --focus: #86B8A1;
+  --card: #25231F;
+  --grid: rgb(231 227 217 / 0.055);
+  --grid-major: rgb(231 227 217 / 0.095);
+  --hi: rgb(255 255 255 / 0.06);
+  --vignette: rgb(0 0 0 / 0.45);
+  --shadow: 0 1px 1px rgb(0 0 0 / 0.4), 0 3px 4px -1px rgb(0 0 0 / 0.3), 0 12px 22px -10px rgb(0 0 0 / 0.75);
+  --shadow-sm: 0 1px 1px rgb(0 0 0 / 0.4), 0 4px 6px -2px rgb(0 0 0 / 0.4);
+  --grain-op: 0.8;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 .93 0 0 0 0 .88 .5 0 0 0 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .045' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9 0 0 0 0 .86 0 0 0 0 .78 .22 0 0 0 -.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  color-scheme: dark;
 }

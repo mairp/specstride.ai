@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Generates the social card (public/og.png, 1200×630), the Apple touch icon and
-// favicon.ico from the same mark geometry as the hero, in the site's dark theme.
+// favicon.ico from the same mark geometry as the hero, on the site's paper
+// (paper & ink: stock, graph grid, ink, sage for what is done, ochre for what runs).
 // Fonts are the committed JetBrains Mono subsets in scripts/assets (OFL).
 import { writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -11,7 +12,7 @@ import { geometry } from './mark.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const fonts = ['Regular', 'Bold'].map((w) => join(root, `scripts/assets/JetBrainsMonoNL-${w}.ttf`));
 const g = geometry();
-const C = { bg: '#141414', fg: '#ffffff', text: '#d4d4d4', muted: '#9aa2b2', accent: '#f07cc0', ok: '#4ade80', border: '#333333' };
+const C = { bg: '#E7E3D9', paper: '#F2EFE8', fg: '#141413', text: '#26251F', muted: '#5E5D59', accent: '#7A5512', ok: '#3F6B58', border: '#C9C3B5', grid: '#D6D1C5', gridMajor: '#C8C2B4' };
 
 /** The mark as SVG shapes: thick track (half a cell wide) and gate posts. */
 function markShapes(x0, y0, unit, { gates = true, lit = 3 } = {}) {
@@ -51,10 +52,15 @@ function png(svg, width) {
 // ── social card ────────────────────────────────────────────────────────────
 const unit = 24;
 const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="minor" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="${C.grid}" stroke-width="1" /></pattern>
+    <pattern id="major" width="120" height="120" patternUnits="userSpaceOnUse"><rect width="120" height="120" fill="url(#minor)" /><path d="M120 0H0V120" fill="none" stroke="${C.gridMajor}" stroke-width="1.2" /></pattern>
+  </defs>
   <rect width="1200" height="630" fill="${C.bg}" />
-  <rect x="24" y="24" width="1152" height="582" rx="14" fill="none" stroke="${C.border}" stroke-width="2" />
+  <rect width="1200" height="630" fill="url(#major)" />
+  <rect x="24" y="24" width="1152" height="582" rx="8" fill="none" stroke="${C.border}" stroke-width="2" />
   <g font-family="JetBrains Mono NL">
-    <text x="80" y="104" font-size="24" fill="${C.accent}">open source · runs on your machine · your models, your keys</text>
+    <text x="80" y="104" font-size="24" fill="${C.ok}">open source · runs on your machine · your models, your keys</text>
     ${markShapes(80, 160, unit)}
     <text x="540" y="200" font-size="30" font-weight="700" fill="${C.muted}">specstride</text>
     <text x="540" y="268" font-size="42" font-weight="700" fill="${C.fg}">“Done” that means done.</text>
@@ -67,13 +73,13 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
 </svg>`;
 writeFileSync(join(root, 'public/og.png'), png(og, 1200));
 
-// ── icons: the mark on the dark background ─────────────────────────────────
+// ── icons: the mark on paper ─────────────────────────────────
 function icon(size, padUnits = 1.6) {
   const span = g.width + padUnits * 2;
   const u = size / span;
   const y0 = (size - g.height * u) / 2;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
-  <rect width="${size}" height="${size}" rx="${size * 0.18}" fill="${C.bg}" />${markShapes(padUnits * u, y0, u, { gates: size >= 64 })}</svg>`;
+  <rect width="${size}" height="${size}" rx="${size * 0.18}" fill="${C.paper}" />${markShapes(padUnits * u, y0, u, { gates: size >= 64 })}</svg>`;
 }
 writeFileSync(join(root, 'public/apple-touch-icon.png'), png(icon(180), 180));
 
