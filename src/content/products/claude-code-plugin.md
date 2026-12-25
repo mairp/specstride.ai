@@ -5,12 +5,12 @@ status: available
 order: 1
 summary: Specstride inside Claude Code. Two skills run a Spec Kit feature through the gated loop and report back in a few lines, so your session keeps its context.
 description: 'The Specstride plugin for Claude Code: two skills run a Spec Kit feature through the gated loop, phase by phase, and report back in a few lines.'
-statusNote: Plugin 0.1.2 on core 0.1.0. Runs on Linux; macOS is not verified.
+statusNote: Plugin 0.1.3 on core 0.1.1. Runs on Linux; macOS is not verified.
 host: claude-code
 repo: https://github.com/mairp/specstride-plugin
 install: claude-code
 builtOn: specstride-core
-relation: Its skills run the core 0.1.0 CLI from your PATH.
+relation: Its skills run the core 0.1.1 CLI from your PATH.
 skills:
   - name: specstride-run
     does: Run Specstride on the finished features of this repository — derive and judge the launch contract, validate, promote, render, launch, and supervise the run. Invoking the skill is the consent to launch; the mode `dry-run` stops after the plan.
