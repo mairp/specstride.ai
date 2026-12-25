@@ -40,7 +40,7 @@ const schema = d.repo ? [{
       {engine && <><span class="group">Engine</span><a href={`/products/${engine.id}/`} aria-current={engine.id === product.id ? 'page' : undefined}>{engine.data.name}</a></>}
       <span class="group">Hosts</span>
       {hostsBuilt.map((v) => <a href={`/products/${v.id}/`} aria-current={v.id === product.id ? 'page' : undefined}>{v.data.name}</a>)}
-      <a class="all" href="/#ways">Compare the hosts</a>
+      <a class="all" href="/install/#hosts">Compare the hosts</a>
     </nav>
     {base && <p class="crumb mono"><a href={`/products/${base.id}/`}>{base.data.name}</a> <span aria-hidden="true">›</span> <span class="sr">built on it: </span>{d.name} <span class="muted">· {d.relation}</span></p>}
     <h1>{d.name}</h1>

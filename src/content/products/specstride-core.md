@@ -29,7 +29,7 @@ skills:
 A single agent session is one loop with no brakes. The core treats the loop itself as the thing to engineer: which loops exist, what ends each of them, and what happens when one gets stuck. From the outside in, the loops are pipeline stages, the phases of a run, phase attempts, passes and micro-loop cycles.
 
 - **Every loop has an end.** Attempts are capped, passes have watchdogs and breakers, and every way a run can stop is a named stop reason with a fixed exit code.
-- **Deterministic checks before any opinion.** The verification gate runs the phase's frozen check manifest, with a fixed argument list and no shell, before the critic sees anything.
+- **Deterministic checks before any opinion.** The verification gate runs the phase's frozen check manifest, with a fixed argument list and no shell, before the reviewer sees anything.
 - **A router with no I/O.** Check order, loop layer and escalation to the next model tier come from a pure function over versioned rule tables. Each decision records its rule id.
 - **Loop layers you can stack:** `none`, `micro` and the opt-in `parallel` layer.
 
@@ -47,7 +47,7 @@ A single agent session is one loop with no brakes. The core treats the loop itse
 L7 HOSTS      Claude Code plugin · dsh · Hermes · plain shell
 L6 CLI        derive · validate · launch · status · wait · stop · resume · doctor · learn
 L5 RUNTIME    detached runtime root · lock and lease · run-state owner
-L4 ENGINE     run → phase → attempt · verification gate → critic → approval record
+L4 ENGINE     run → phase → attempt · verification gate → reviewer → approval record
 L3 PASS LOOP  passes · watchdogs · breakers · yields · loop layers · router
 L2 PORTS      harness · spec format · check runner · event sink · secret resolver
 L1 EDGES      adapters · stream readers · sinks · resolvers
