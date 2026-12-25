@@ -110,17 +110,11 @@ pinned_cli() {
   printf '%s\n' "$DIR/vendor/core/specstride-0.1.0.tgz"
 }
 
-# The engine CLI, built from a clone of the core and installed from its release tarball.
+# The engine CLI, installed from the core's GitHub release: the same tarball the hosts pin by sha256.
+CORE_TGZ_URL="https://github.com/mairp/specstride-core/releases/download/v0.1.0/specstride-0.1.0.tgz"
 install_core_cli() {
-  clone_or_update specstride-core
-  step "Building the engine and packing its release"
-  run npm --prefix "$DIR" ci --no-audit --no-fund
-  in_dir "$DIR" node scripts/pack-release.mjs
-  TGZ=""
-  for t in "$DIR"/.build/release/specstride-[0-9]*.tgz; do [ -e "$t" ] && TGZ="$t"; done
-  [ -n "$TGZ" ] || TGZ="$DIR/.build/release/specstride-0.1.0.tgz"
-  step "Installing the specstride CLI"
-  run npm install -g --no-audit --no-fund "$TGZ"
+  step "Installing the specstride CLI from the core v0.1.0 release"
+  run npm install -g --no-audit --no-fund "$CORE_TGZ_URL"
   step "Checking"
   run specstride --protocol
 }
