@@ -110,10 +110,10 @@ pinned_cli() {
   printf '%s\n' "$DIR/vendor/core/specstride-0.1.0.tgz"
 }
 
-# The engine CLI, installed from the core's GitHub release: the same tarball the hosts pin by sha256.
-CORE_TGZ_URL="https://github.com/mairp/specstride-core/releases/download/v0.1.0/specstride-0.1.0.tgz"
+# The engine CLI, installed from the core's GitHub release (v0.1.1, the core the plugin was accepted against; the hosts pin 0.1.0).
+CORE_TGZ_URL="https://github.com/mairp/specstride-core/releases/download/v0.1.1/specstride-0.1.1.tgz"
 install_core_cli() {
-  step "Installing the specstride CLI from the core v0.1.0 release"
+  step "Installing the specstride CLI from the core v0.1.1 release"
   run npm install -g --no-audit --no-fund "$CORE_TGZ_URL"
   step "Checking"
   run specstride --protocol

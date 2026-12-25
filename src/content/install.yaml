@@ -15,8 +15,8 @@
     - A `test` script in `package.json`
     - Your own subscription or API key for the models you choose
   steps:
-    - note: the engine CLI the plugin's skills run, from the core v0.1.0 release
-      cmd: npm install -g https://github.com/mairp/specstride-core/releases/download/v0.1.0/specstride-0.1.0.tgz
+    - note: the engine CLI the plugin's skills run, from the core v0.1.1 release
+      cmd: npm install -g https://github.com/mairp/specstride-core/releases/download/v0.1.1/specstride-0.1.1.tgz
     - note: prints the CLI protocol, 1
       cmd: specstride --protocol
     - note: then the plugin, in Claude Code
@@ -96,11 +96,11 @@
     - 'Linux. macOS is not verified.'
     - Node 22+
   steps:
-    - note: the CLI from the core v0.1.0 release; the release page also has the three library tarballs and SHA256SUMS
-      cmd: npm install -g https://github.com/mairp/specstride-core/releases/download/v0.1.0/specstride-0.1.0.tgz
+    - note: the CLI from the core v0.1.1 release; the release page also has the two library tarballs and SHA256SUMS
+      cmd: npm install -g https://github.com/mairp/specstride-core/releases/download/v0.1.1/specstride-0.1.1.tgz
     - note: prints the CLI protocol, 1
       cmd: specstride --protocol
     - note: in your repository
       cmd: specstride doctor
-  after: '`specstride --help` lists every verb. Each verb takes `--json`, `--verbose` and `-h`. To build a host, start from `@specstride/host-kit` and pass the conformance suite in `@specstride/testkit`. See the core README.'
-  verified: '2026-11-08'
+  after: '`specstride --help` lists every verb. Each verb takes `--json`, `--verbose` and `-h`. To build a host, start from `@specstride/host-kit` (in the 0.1.0 release) and pass the conformance suite in `@specstride/testkit`. See the core README.'
+  verified: '2026-12-26'
