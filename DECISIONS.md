@@ -650,3 +650,12 @@ hosts fan lights each curve in turn. It repeats while in view and stops off scre
 JavaScript or under `prefers-reduced-motion` nothing is armed and every figure rests on its final
 frame. The hero log's walk starts when a quarter of it is visible (was 60 %, which the taller hero
 no longer reached on load).
+
+## Shorter home page (2026-12-25)
+
+The owner asked to cut the page down and fix the role names. The home page went from about 5,500 to about 3,100 words.
+
+- **Removed from the home page:** the "Built for unattended work" cards, parallel units, "One engine, three hosts" (stack, table and role block), the six controls under the reviewer, the "stays yours" cards, and the hand steps inside the install tabs. The core product page already covers the internals, and the host table moved to `/install/#hosts`. The hand steps are one link away, on `/install/`.
+- **Kept:** hero with the real run, four benefits instead of eight, the plain-loop comparison, how it works with the recorded session, the reviewer (four guarantees instead of six), install (one command per host), limits, the FAQ (ten questions instead of thirteen) and the closing.
+- **Removed the "Nothing leaves your machine" benefit:** your code still goes to your model provider. Limits now says so in plain words.
+- **Role names:** the page says implementer and reviewer everywhere. The engine's own names appear only where they are verbatim, in the real log and in the `SPECSTRIDE_PROPOSER` / `SPECSTRIDE_CRITIC` variables, and each of those places says once which role is which. The core product page no longer says "critic". The engine itself still uses `proposer`/`critic` and was not renamed.

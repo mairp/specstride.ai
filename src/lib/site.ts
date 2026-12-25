@@ -29,8 +29,7 @@ export const SECTIONS = [
   { href: '/#compare', label: 'Why it differs' },
   { href: '/#loop', label: 'How it works' },
   { href: '/#judge', label: 'The reviewer' },
-  { href: '/#unattended', label: 'Unattended' },
-  { href: '/#ways', label: 'Hosts' },
+  { href: '/#limits', label: 'Limits' },
   { href: '/#faq', label: 'FAQ' },
 ] as const;
 

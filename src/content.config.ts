@@ -53,7 +53,7 @@ const harnesses = defineCollection({
     order: z.number(),
     /** Roles it can play: the coding agent (implementer) and/or the judge (reviewer).
      *  The enum stays `proposer`/`critic` after the product's own variables; the site
-     *  renders the role words "implementer" and "reviewer" (see HarnessGrid). */
+     *  only ever shows the role words "implementer" and "reviewer". */
     roles: z.array(z.enum(['proposer', 'critic'])),
     status,
     note: z.string(),

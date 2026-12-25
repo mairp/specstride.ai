@@ -8,16 +8,12 @@ import HeroRun from '../components/HeroRun.astro';
 import ClaudeSession from '../components/ClaudeSession.astro';
 import LoopDiagram from '../components/LoopDiagram.astro';
 import Section from '../components/Section.astro';
-import HarnessGrid from '../components/HarnessGrid.astro';
 import Terminal from '../components/Terminal.astro';
 import FAQ from '../components/FAQ.astro';
 import HeroLens from '../components/HeroLens.astro';
-import LoopNest from '../components/LoopNest.astro';
 import Fold from '../components/Fold.astro';
 import LoopCompare from '../components/LoopCompare.astro';
 import JudgeDesk from '../components/JudgeDesk.astro';
-import VariantStack from '../components/VariantStack.astro';
-import VariantTable from '../components/VariantTable.astro';
 import { inlineMd, plainMd } from '../lib/inline-md';
 import { SITE } from '../lib/site';
 import { repoFacts } from '../lib/github';
@@ -30,26 +26,22 @@ if (faq.length === 0 || install.length === 0) throw new Error('faq.yaml or insta
 
 // The hero's sub-line: the READMEs' first line (the category), then the mechanism.
 const heroSub =
-  'Specstride takes a Spec Kit feature to done, phase by phase, unattended: the engine runs the tests, a separate reviewer judges the real change, and only then is the phase signed and committed.';
+  'Specstride takes a Spec Kit feature to done, phase by phase, unattended: the engine runs the tests, a separate reviewer judges the real change, and only an approved phase is committed.';
 
 // The core README's "Benefits at a glance", each pointing at the section that shows why.
 const benefits = [
-  { get: '"Done" that means done', because: 'Tests run before review, an independent reviewer approves, and the commit happens or the run fails.', to: '#judge' },
-  { get: 'Unattended runs you can walk away from', because: 'A detached runtime, capped loops, a clean stop, and resume after a crash or a kill.', to: '#unattended' },
-  { get: 'Fewer wasted attempts', because: 'Diagnosis narrows each retry to the unmet tasks, and the router escalates model tiers by rule.', to: '#loop' },
-  { get: 'Your models, your keys', because: 'The implementer and the reviewer are resolved independently. The engine has Claude, dsh, Codex, pi and prime adapters and a generic descriptor (`cli`, `openai-chat`, `anthropic-messages`). The hosts ship Claude and dsh today.', to: '#ways' },
-  { get: 'An audit trail', because: 'Approval records, one commit per phase, rule ids on every decision, OTLP and Loki telemetry.', to: '#judge' },
-  { get: 'Safe parallelism', because: 'Fenced worker trees, audited deltas, and the full gate on the merged tree.', to: '#units' },
-  { get: 'Extensible without forks', because: '19 versioned extension points (`specstride.<name>/<major>`), each with a conformance suite in `@specstride/testkit`.', to: '/products/specstride-core/' },
-  { get: 'Nothing leaves your machine', because: 'Specstride runs no service of its own, so nothing is sent to its authors.', to: '#limits' },
+  { get: '"Done" that means done', because: 'The engine runs the tests, a separate reviewer approves the real change, and each approved phase is one commit with a signed record.', to: '#judge' },
+  { get: 'Runs you can walk away from', because: 'Detached from your terminal, every loop capped, a clean stop, and resume after a crash or a kill.', to: '/products/specstride-core/' },
+  { get: 'Fewer wasted attempts', because: 'A rejection is diagnosed first, and the retry is narrowed to the tasks still unmet.', to: '#loop' },
+  { get: 'Your models, your keys', because: 'Pick the implementer and the reviewer independently: Claude through your Claude Code login, or any provider dsh reaches.', to: '#faq-models' },
 ];
 
 // The README's four steps, one phase of a Spec Kit feature at a time.
 const steps = [
   'The implementer works through the phase\'s tasks.',
   'The engine runs the tests itself.',
-  'The reviewer — a separate session, with no tools — reads the actual change against the tasks and answers with a one-time nonce.',
-  'Approved: tasks ticked, one commit, signed record. Rejected: back to the implementer with the reasons, up to 3 attempts. A rejection that names new unmet tasks is diagnosed first, and the next attempt is narrowed to them.',
+  'The reviewer, a separate session with no tools, reads the actual change against the tasks.',
+  'Approved: tasks ticked, one commit, a signed record. Rejected: diagnosed, then retried on the unmet tasks, up to 3 attempts.',
 ];
 
 // The recorded run's own `git log --oneline`: one commit per approved phase.
@@ -59,48 +51,22 @@ const commits = [
   '1e40fd7 specstride: phase 1 approved — Basic slugs',
 ];
 
-// The judge: what makes the reviewer's verdict worth something. Sources: the
-// plugin wiki (How it works) and the core README (Why governance).
+// The judge: what makes the reviewer's verdict worth something.
 const guarantees = [
-  { title: 'Independent', body: 'The reviewer is a separate session, chosen independently of the implementer, on any provider. A phase is never approved without one.' },
-  { title: 'Evidence, not a summary', body: 'It reads the actual change against the phase\'s tasks, including the contents of new files. The implementer\'s notebook and repair history are withheld from it.' },
-  { title: 'Facts before opinion', body: 'The engine runs the tests itself, before the reviewer sees anything. A phase whose tests fail never reaches review.' },
-  { title: 'Cannot be imitated', body: 'The verdict is bound to a one-time nonce for that attempt. Text planted in the evidence cannot pass for it, and an implementer that prints "APPROVED" achieves nothing.' },
-  { title: 'Outside text is data', body: 'Everything from outside the runtime enters through one ingress, where it is size-capped and framed as data. It fails closed.' },
-  { title: 'A verdict on the record', body: 'An approval is a signed record outside the implementer\'s write scope, read back and verified again on resume. A forged or missing approval stops the run.' },
-];
-
-// The core README's "Why governance": the controls the reviewer's desk does not already show.
-const controls = [
-  { title: 'Approved means committed', body: 'Every approved phase becomes its own commit. If a commit is blocked, the run never reports success: the engine exits 1 and says so.' },
-  { title: 'Secrets held back', body: 'Credentials are redacted from what the reviewer and the traces see, and a credential found in the change blocks the commit.' },
-  { title: 'Integrity tripwires', body: 'Fingerprints before and after every check, protected paths and pinned toolchains catch an implementer that edits what it must not. A tripwire stops the run until a human clears it.' },
-  { title: 'Configuration narrows, never widens', body: 'Project configuration can only restrict a run. Anything that widens capability comes from user scope, the environment or flags.' },
-  { title: 'Containment by default', body: 'Adapters declare containment levels C0 to C3. The strongest one available is the default, and C0 is an explicit opt-in.' },
-  { title: 'Everything observable', body: 'One primary event writer per run and a read model for status. Every decision carries its rule id, so an audit can follow a run from launch to the last commit.' },
-];
-
-// Unattended work: the plugin README's "Built for unattended work" and the core
-// README's "Why loop engineering", each principle once.
-const unattended = [
-  { title: 'Detached from your terminal', body: 'One runtime root per run, detached from the shell that started it, with a workspace lock and lease, a process registry and an inbox for requests.' },
-  { title: 'Kill the engine mid-run, nothing survives', body: 'SIGKILL the engine in the middle of a phase and no engine process is left running. Start it again and the run picks up where it stopped.' },
-  { title: 'A clean stop', body: 'The `stop` verb of the `specstride` CLI ends the run at the next safe boundary: the workers finish their pass, the merge check runs, the record closes whole, no survivor.' },
-  { title: 'Every loop has an end', body: 'Attempts are capped, passes have watchdogs and breakers, and every way a run can stop is a named stop reason with a fixed exit code. Nothing ends with "it went quiet".' },
-  { title: 'Stuck phases get unstuck', body: 'A rejection that names new unmet tasks is diagnosed first, in a separate session, and the next attempt is narrowed to those tasks. Two narrowed attempts never follow each other.' },
-  { title: 'A router with no I/O', body: 'Check order, loop layer and escalation to the next model tier come from a pure function over versioned rule tables, so a run can be explained after the fact.' },
-  { title: 'Yields instead of dead waits', body: 'Long jobs run detached while the pass yields. A wait that can no longer complete ends early instead of burning its timer.' },
-  { title: 'It learns, with guardrails', body: 'The learning layer suggests per-phase settings from the run\'s own telemetry and reverts any change that makes things worse. Off unless you turn it on.' },
+  { title: 'Independent', body: 'A separate session, chosen independently of the implementer, on any provider. No phase is approved without one.' },
+  { title: 'Evidence, not a summary', body: 'It reads the actual change, new files included. The implementer\'s notes and repair history are withheld.' },
+  { title: 'Tests before opinion', body: 'The engine runs the tests first. A phase whose tests fail never reaches review.' },
+  { title: 'Cannot be imitated', body: 'The verdict is bound to a one-time nonce. An implementer that prints "APPROVED" achieves nothing.' },
 ];
 
 // What the product's own READMEs and security notes say it costs and does not do.
 const limits = [
   { title: 'Linux only, so far', body: 'macOS is not verified: no Mac has run it.' },
-  { title: 'It costs more than a single session', body: 'Every attempt makes at least two model calls, on your own subscription or key.' },
-  { title: 'The implementer runs with your permissions', body: 'Specstride runs coding agents in your repository, and the implementer can run shell commands. Run it on work you trust.' },
-  { title: 'A trail, not a vault', body: 'The implementer can read the local approval key, so approval records are a trail, not proof against an adversary on your machine. The secret scan is a net, not a guarantee.' },
+  { title: 'It costs more than one session', body: 'Every attempt makes at least two model calls, on your own subscription or key.' },
+  { title: 'The implementer runs with your permissions', body: 'It can run shell commands in your repository. Run it on work you trust.' },
+  { title: 'A trail, not a vault', body: 'The implementer can read the local approval key, so approval records are a trail, not proof against an adversary on your machine.' },
   { title: 'Nothing is on npm yet', body: 'Every path builds from a clone. The one-command installer does that for you.' },
-  { title: 'Version 0.1', body: 'Parallel units are off by default and run only with dsh as the implementer.' },
+  { title: 'Your code goes to your model provider', body: 'Nothing is sent to Specstride\'s authors, but the implementer and the reviewer read your code through the provider you choose.' },
 ];
 
 const faqSchema = {
@@ -138,7 +104,7 @@ const appSchema = {
           <a href="#install">Other hosts, and the steps it runs</a>
           <a href={SITE.repoUrl}>GitHub{facts.stars !== null && <span class="muted"> ★ {facts.stars}</span>}</a>
         </p>
-        <p class="hero-facts">Open source under Apache-2.0. Runs on your machine. Your models, your keys. For Claude Code, dsh and Hermes, on Linux.</p>
+        <p class="hero-facts">Open source under Apache-2.0. For Claude Code, dsh and Hermes, on Linux.</p>
       </div>
       </div>
       <div class="hero-lens"><HeroLens /></div>
@@ -150,7 +116,7 @@ const appSchema = {
     <div class="wrap">
       <header class="got-head">
         <h2 id="benefits-title" class="inked">What you get</h2>
-        <p class="lede">For people who leave agents running on real work and need to trust the result when they come back. Each benefit comes from a specific part of how the loop is built.</p>
+        <p class="lede">For people who leave agents running on real work and need to trust the result when they come back.</p>
       </header>
       <dl class="benefits">
         {benefits.map((b) => (
@@ -163,11 +129,11 @@ const appSchema = {
     </div>
   </section>
 
-  <Section id="compare" title="A plain agent loop, or Specstride" tone="raised" intro="A single agent session is one loop with no brakes, and an agent that grades its own work says “done” when it isn't. Specstride treats the loop itself as the thing to engineer: which loops exist, what ends each of them, and what happens when one gets stuck.">
+  <Section id="compare" title="A plain agent loop, or Specstride" tone="raised" intro="An agent that grades its own work says “done” when it isn't.">
     <LoopCompare />
   </Section>
 
-  <Section id="loop" title="How it works" intro="For each phase of a Spec Kit feature, the same gate. A phase moves on only when a separate reviewer approves it.">
+  <Section id="loop" title="How it works" intro="Every phase of a Spec Kit feature passes the same gate.">
     <div class="how">
       <ol class="steps">
         {steps.map((s) => <li set:html={inlineMd(s)} />)}
@@ -178,8 +144,7 @@ const appSchema = {
       <ClaudeSession />
       <div class="demo-side">
         <h3>See it run, inside Claude Code</h3>
-        <p>A real session on <a href={SITE.exampleUrl}>the example repository</a>, a tiny Node project with one Spec Kit feature in three phases. One sentence starts it; the plugin's skill derives and validates the launch contract, launches the run and reports back in the CLI's own lines, so your session keeps its context.</p>
-        <p>Replayed from the session's transcript and trimmed: commands are shown as the CLI call, paths are cut to the repository, waits are shortened. The engine's own log of a phase is the one at the top of this page.</p>
+        <p>A real session on <a href={SITE.exampleUrl}>the example repository</a>: one Spec Kit feature, three phases, started with one sentence. Replayed from the transcript, trimmed.</p>
         <Terminal title="git log --oneline" label="The example repository's history after the run: one commit per approved phase" class="gitlog">
           <pre>{commits.join('\n')}</pre>
         </Terminal>
@@ -188,96 +153,31 @@ const appSchema = {
     </div>
   </Section>
 
-  <Section id="judge" title="A verdict an agent can't talk its way past" tone="raised" intro="A model judging another model's work, the pattern called LLM-as-a-judge, is only worth something when the judge is independent, reads the real change, and cannot be imitated. Specstride's reviewer is that judge, and the engine around it is what makes its verdict count.">
+  <Section id="judge" title="A verdict an agent can't talk its way past" tone="raised" intro="A model judging another model's work is only worth something when the judge is independent, reads the real change, and cannot be imitated.">
     <JudgeDesk />
     <div class="ctl">
-      <h3 class="ctl-title">Why the verdict counts</h3>
       <Fold items={guarantees} label="Why the reviewer's verdict counts" />
       <ul class="ctl-list wide-only" role="list">
-        {guarantees.map((g) => <li><h4>{g.title}</h4><p set:html={inlineMd(g.body)} /></li>)}
-      </ul>
-      <h3 class="ctl-title">The controls around it</h3>
-      <Fold items={controls} label="The controls around the reviewer" />
-      <ul class="ctl-list wide-only" role="list">
-        {controls.map((c) => <li><h4>{c.title}</h4><p set:html={inlineMd(c.body)} /></li>)}
+        {guarantees.map((g) => <li><h3>{g.title}</h3><p set:html={inlineMd(g.body)} /></li>)}
       </ul>
     </div>
-    <p class="afternote muted">The price is stated too: every attempt makes at least two model calls, on your own subscription or key. The diagnostician that reads a stuck phase gives no verdict; nothing it says approves or rejects.</p>
+    <p class="more-link"><a href="/products/specstride-core/">Every control around the reviewer, layer by layer</a></p>
   </Section>
 
-  <Section id="unattended" title="Built for unattended work" intro="Autonomy is useful only when you can trust what it reports, and when the run is still there after you close the terminal. Every loop in a run has a defined end.">
-    <div class="eng">
-      <div class="eng-figure"><LoopNest /></div>
-      <Fold items={unattended} label="What makes a run safe to leave" />
-      <div class="eng-cards wide-only">
-        {unattended.map((p) => (
-          <div class="card">
-            <h3>{p.title}</h3>
-            <p set:html={inlineMd(p.body)} />
-          </div>
-        ))}
-      </div>
-    </div>
-    <div class="units" id="units">
-      <div>
-        <h3>Parallel units, opt-in</h3>
-        <p>Mark tasks <code>[P]</code> in your Spec Kit <code>tasks.md</code> and turn the layer on. Tasks whose files are disjoint run at once, each in its own worker tree, behind eight admission checks. The engine audits and merges their work and runs the full gate on the merged tree before the reviewer sees the phase; tasks whose files overlap are refused, with the reason printed, and run in order.</p>
-        <p class="muted">It is built to be safe, not sold as a speed-up: the option's own document sets no target and promises no saving. Groups run only when the implementer runs on dsh, the one harness whose concurrent sessions are tested; with any other harness the layer stays off and the run continues in order.</p>
-      </div>
-      <Terminal title="~/.config/specstride/config.yaml" label="The user configuration that turns parallel units on">
-        <pre><span class="muted"># your user configuration, read from this file only</span>{'\n'}loop:{'\n'}  parallel:{'\n'}    units: on{'\n'}    allow_detect: on</pre>
-      </Terminal>
-    </div>
-    <p class="more-link"><a href="/products/specstride-core/">The engine, layer by layer</a></p>
-  </Section>
-
-  <Section id="ways" title="One engine, three hosts, your models" tone="raised" intro="Specstride core is the engine. The Claude Code plugin, the dsh host and the Hermes host are thin hosts over it, so the loop, the gates, the records and the commits are the same in whichever agent you already use.">
-    <VariantStack />
-    <div class="ways-table"><VariantTable /></div>
-    <div class="roles" id="agents">
-      <div>
-        <h3>Choose the implementer and the reviewer independently</h3>
-        <p>By default both are separate Claude sessions through your Claude Code login. Either can instead be any provider and model your DeepSeek Harness (dsh) reaches. The loop stays the same whichever you choose: same gates, same records, same commits.</p>
-        <Terminal title="either role, on any provider dsh reaches" label="The environment variables that pick the implementer and the reviewer">
-          <pre><span class="muted"># any provider and model your dsh reaches, either role</span>{'\n'}SPECSTRIDE_PROPOSER=dsh:&lt;provider&gt;/&lt;model&gt;{'\n'}SPECSTRIDE_CRITIC=dsh:&lt;provider&gt;/&lt;model&gt;</pre>
-        </Terminal>
-      </div>
-      <HarnessGrid />
-    </div>
-  </Section>
-
-  <Section id="install" title="Install" intro="One command per host, or the same steps by hand. Each path was run as written, on the date shown on the install page.">
+  <Section id="install" title="Install" intro="One command per host. Each path was run by hand as written.">
     <div class="install-wrap">
       <InstallTabs entries={install} id="home-install" />
       <p class="more-link"><a href="/install/">Prerequisites and the first run</a></p>
     </div>
   </Section>
 
-  <Section id="limits" title="Costs and limits, stated plainly" tone="raised" intro="A tool that asks for your trust should state its limits. These are the product's own, from its READMEs and its security notes.">
-    <div class="limits-grid">
-      <ul class="limits" role="list">
-        {limits.map((l) => <li><h3>{l.title}</h3><p set:html={inlineMd(l.body)} /></li>)}
-      </ul>
-      <div class="yours">
-        <div class="card">
-          <h3>Open source, Apache-2.0</h3>
-          <p>The whole product, free and open source under the Apache licence.</p>
-        </div>
-        <div class="card">
-          <h3>Runs on your machine</h3>
-          <p>No service of its own: nothing is sent to Specstride's authors. Run records, approvals and logs stay in <code>~/.specstride/</code>, and telemetry export is off by default; when you turn it on, it goes only to endpoints you configure.</p>
-        </div>
-        <div class="card">
-          <h3>Your models, your keys</h3>
-          <p>The implementer and the reviewer go through your Claude Code login by default, or through the provider you set with dsh. Each provider's own data policy applies.</p>
-        </div>
-      </div>
-    </div>
+  <Section id="limits" title="Costs and limits, stated plainly" tone="raised">
+    <ul class="limits" role="list">
+      {limits.map((l) => <li><h3>{l.title}</h3><p set:html={inlineMd(l.body)} /></li>)}
+    </ul>
     <p class="ctas">
-      <a class="btn" href={SITE.repoUrl}>Star or fork on GitHub</a>
-      <a class="btn" href={SITE.exampleUrl}>Example</a>
+      <a class="btn" href={SITE.repoUrl}>GitHub</a>
       <a class="btn" href={`${SITE.coreUrl}/blob/main/SECURITY.md`}>Security notes</a>
-      <a class="btn" href={SITE.contributingUrl}>Contributing</a>
     </p>
   </Section>
 
@@ -289,7 +189,7 @@ const appSchema = {
     <div class="wrap">
       <div class="closing-mark"><AsciiArt /></div>
       <h2 id="closing-title">{SITE.caption}</h2>
-      <p class="lede">Open source. Runs on your machine. Your models, your keys.</p>
+      <p class="lede">Open source. Your models, your keys.</p>
       <div class="closing-cmd"><InstallCommand label="Install the Claude Code plugin in one command" /></div>
       <p class="hero-links">
         <a href="/install/">Other hosts, and the steps it runs</a>
@@ -362,48 +262,23 @@ const appSchema = {
 
   /* The controls: two ruled lists under the reviewer's desk, no cards. */
   .ctl { margin-top: var(--space-7); }
-  .ctl-title { font-size: var(--step-2); font-weight: 500; margin: var(--space-7) 0 var(--space-4); }
-  .ctl-title:first-child { margin-top: 0; }
   .ctl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-6); grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ctl-list li { border-top: 1px solid var(--border); padding: var(--space-4) 0 var(--space-3); }
-  .ctl-list h4 { font-size: var(--step-0); margin: 0 0 var(--space-1); }
+  .ctl-list h3 { font-size: var(--step-0); margin: 0 0 var(--space-1); }
   .ctl-list p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
   @media (min-width: 960px) { .ctl-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-  /* Unattended: the nested loops beside the principles. */
-  .eng { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-  .eng-cards { display: grid; gap: var(--space-4); }
-  .eng-cards p { margin: 0; }
-  @media (min-width: 640px) { .eng-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1100px) {
-    .eng { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; }
-    .eng-figure { position: sticky; top: 14vh; }
-  }
-  .units { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--border); scroll-margin-top: 5rem; }
-  .units h3 { font-size: var(--step-2); font-weight: 500; }
-  .units p { font-size: 0.9375rem; }
-  @media (min-width: 960px) { .units { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; } }
   .more-link { font-size: 0.9375rem; margin: var(--space-6) 0 0; }
-
-  /* One engine, three hosts: the stack, the table, then the role choice. */
-  .ways-table { margin-top: var(--space-6); }
-  .roles { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-8); scroll-margin-top: 5rem; }
-  .roles h3 { font-size: var(--step-2); font-weight: 500; }
-  .roles p { color: var(--muted); font-size: 0.9375rem; }
-  @media (min-width: 960px) { .roles { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; } }
 
   .install-wrap { max-width: 60rem; }
 
-  /* Limits: the list on the left, what stays yours on the right. */
-  .limits-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+  /* Limits: a ruled list. */
   .limits { list-style: none; margin: 0; padding: 0; display: grid; gap: 0 var(--space-6); }
   .limits li { border-top: 1px solid var(--border); padding: var(--space-4) 0 var(--space-3); }
   .limits h3 { font-size: var(--step-0); margin: 0 0 var(--space-1); }
   .limits p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
-  .yours { display: grid; gap: var(--space-4); align-content: start; }
-  .yours p { margin: 0; font-size: 0.9375rem; }
   @media (min-width: 640px) { .limits { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1000px) { .limits-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; } }
+  @media (min-width: 1000px) { .limits { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-6) 0 0; }
 
   .afternote { font-size: 0.9375rem; max-width: 52rem; margin: var(--space-5) 0 0; }
